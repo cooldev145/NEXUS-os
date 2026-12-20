@@ -1,0 +1,25 @@
+name: Android source check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test ROM integration and shell syntax
+        run: |
+          python3 -B test.py
+          bash -n build.sh
+      - name: Compile Nexus Home against the installed Android SDK
+        run: |
+          platform=$(find "$ANDROID_HOME/platforms" -name android.jar | sort -V | tail -1)
+          test -f "$platform"
+          echo "Using $platform"
+          mkdir -p "$RUNNER_TEMP/classes"
+          javac -encoding UTF-8 -classpath "$platform" -d "$RUNNER_TEMP/classes" rom/src/*.java
+          test -s "$RUNNER_TEMP/classes/org/nexusvr/home/Home.class"
