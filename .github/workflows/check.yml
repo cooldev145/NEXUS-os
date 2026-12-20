@@ -1,6 +1,13 @@
 name: Android source check
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/check.yml'
+      - 'rom/**'
+      - '*.py'
+      - 'build.sh'
 permissions:
   contents: read
 jobs:
