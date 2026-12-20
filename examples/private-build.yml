@@ -1,0 +1,20 @@
+name: Nexus A53 development build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: nexus-a53x
+jobs:
+  build:
+    runs-on: [self-hosted, linux, x64, nexus-a53x]
+    timeout-minutes: 1440
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test integration
+        run: python3 -B test.py
+      - name: Compile on prepared private host
+        run: bash build.sh "$HOME/android/nexus-a53x"
+      - name: Locate private output
+        run: echo "Build files remain on the host under ~/android/nexus-a53x/out/target/product/a53x/"
