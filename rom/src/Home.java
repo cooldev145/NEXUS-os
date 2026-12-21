@@ -69,6 +69,7 @@ public class Home extends Activity implements SensorEventListener {
         status=new TextView(this);
         status.setGravity(Gravity.CENTER);
         menu.addView(status);
+        button("Back to apps",this::finish);
         button("Stereo test",()->startBench(false));
         button("Lens alignment",()->startBench(true));
         button("Hardware",this::diagnostics);
@@ -105,7 +106,7 @@ public class Home extends Activity implements SensorEventListener {
     }
     void update(){
         status.setText("IPD  "+(int)ipd+" mm     /     "+(int)focal+" mm lens     /     "+
-            (sensor==null?"Static only":"Rotation sensor available")+"\nTap to center during test  Â/  Hold to exit");
+            (sensor==null?"Static only":"Rotation sensor available")+"\nTap to center during test  /  Hold to exit");
     }
     void showMenu(){
         testing=false;

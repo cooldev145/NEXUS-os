@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.nexusvr.home">
- <application android:label="Nexus Home" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false">
-  <activity android:name=".Home" android:exported="true" android:screenOrientation="landscape" android:launchMode="singleTask">
+ <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+ <queries><intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent></queries>
+ <application android:icon="@drawable/nexus" android:label="Nexus Home" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false">
+  <activity android:name=".Home" android:exported="false" android:screenOrientation="landscape"/>
+  <activity android:name=".Launcher" android:exported="true" android:screenOrientation="landscape" android:launchMode="singleTask">
    <intent-filter>
     <action android:name="android.intent.action.MAIN"/>
     <category android:name="android.intent.category.HOME"/>

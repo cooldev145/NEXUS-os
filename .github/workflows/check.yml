@@ -8,6 +8,7 @@ on:
       - 'rom/**'
       - '*.py'
       - 'build.sh'
+      - 'package-launcher.sh'
 permissions:
   contents: read
 jobs:
@@ -15,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - name: Test ROM integration and shell syntax
@@ -30,3 +31,13 @@ jobs:
           mkdir -p "$RUNNER_TEMP/classes"
           javac -encoding UTF-8 -classpath "$platform" -d "$RUNNER_TEMP/classes" rom/src/*.java
           test -s "$RUNNER_TEMP/classes/org/nexusvr/home/Home.class"
+
+      - name: Package and verify standalone launcher
+        run: bash package-launcher.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NexusHome-0.3
+          path: |
+            NexusHome-0.3.apk
+            NexusHome-0.3.apk.sha256
+          if-no-files-found: error
