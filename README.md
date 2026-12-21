@@ -1,3 +1,16 @@
+# NEXUS Home 0.3 · standalone Android launcher
+
+For a stock Galaxy A53 on Android 11 or later. No root, unlocked bootloader or custom firmware required.
+
+1. Open the [latest successful Actions run](https://github.com/cooldev145/NEXUS-os/actions/workflows/check.yml) that includes the packaging step. Sign in, download the NexusHome-0.3 artifact and unzip it. Open the APK on the A53. Each test build uses a new signing key, so replacing an older test build may require switching back to your previous launcher and uninstalling Nexus Home first. This clears pins and preferences.
+2. Open Nexus Home like an ordinary app. Hold a tile to pin it. Use All / Pinned to filter. Settings lets you choose the default launcher or switch back.
+3. Copy a trusted standalone APK into Downloads. Tap **+ Install APK**, grant Nexus Home permission if prompted, return and pick the file. Android handles installation and asks for confirmation. After closing the installer, the grid refreshes. Only apps with a launcher activity appear. Revoke the install permission under Settings when finished.
+4. Use Optics for the split-screen test and alignment grid. The launcher, system prompts and ordinary Android apps use standard flat views. Remove the headset to manage apps. Split APK bundles, XAPK, APKS and Quest-specific runtimes are unsupported.
+
+The app uses the system document picker. It has no network or broad file access permission. The workflow tests source and verifies APK signing, not on-device behavior.
+
+---
+
 # NEXUS OS 0.2 · Galaxy A53 5G
 Source customization for a dedicated LineageOS 24.0 a53x checkout. This archive cannot be installed in recovery. It contains no firmware, proprietary drivers, compiled Android applications or release signing keys.
 
